@@ -52,3 +52,18 @@ A correct solution prints:
 ```
 
 Hybrid (MRR 0.90) beats keyword (0.33) and semantic (0.67): fusion lifts consensus answers to the top, and because the lists are top-20, it rescues answers keyword buried past rank 10.
+## Results and Analysis
+
+| System | MRR | Recall@10 |
+|---|---:|---:|
+| Keyword Search | 0.33 | 0.60 |
+| Semantic Search | 0.67 | 1.00 |
+| Hybrid Search (RRF) | 0.90 | 1.00 |
+
+Hybrid search performed best overall. Its MRR of 0.90 is 0.23 higher than semantic search (0.67) and 0.57 higher than keyword search (0.33). Hybrid and semantic search both achieved Recall@10 of 1.00, meaning they found a correct result within the top 10 for every query.
+
+For the query "how do I keep my postgres online while changing the schema", keyword search ranked the correct result 6th and semantic search ranked it 3rd. Neither ranked it first, but RRF combined their rankings and moved it to 1st. Both systems supported the same result, so their combined score was strong.
+
+For "why does my redis memory keep climbing", keyword search ranked the correct result 15th, while semantic search ranked it 2nd and hybrid search ranked it 1st. Fetching the top 20 results matters because it gives RRF more candidates to combine. If keyword search only returned 10 results, the result at rank 15 would not be available from that list.
+
+Hybrid search does not rank every answer first because RRF combines scores from both ranked lists. A result may be ranked very highly by one system but lower by the other. The final order depends on the total reciprocal-rank score, so some correct results can still appear at rank 2.
